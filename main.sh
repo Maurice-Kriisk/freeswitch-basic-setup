@@ -8,7 +8,7 @@ git clone https://github.com/freeswitch/sofia-sip /usr/src/libs/sofia-sip
 git clone https://github.com/freeswitch/spandsp /usr/src/libs/spandsp
 git clone https://github.com/signalwire/signalwire-c /usr/src/libs/signalwire-c
 
-DEBIAN_FRONTEND=noninteractive apt-get -yq install build-essential cmake automake autoconf 'libtool-bin|libtool' pkg-config libssl-dev zlib1g-dev libdb-dev unixodbc-dev libncurses5-dev libexpat1-dev libgdbm-dev bison erlang-dev libtpl-dev libtiff5-dev uuid-dev libpcre2-dev libedit-dev libsqlite3-dev libcurl4-openssl-dev nasm libogg-dev libspeex-dev libspeexdsp-dev libldns-dev python3-dev libavformat-dev libswscale-dev libavresample-dev liblua5.2-dev libopus-dev libpq-dev libsndfile1-dev libflac-dev libogg-dev libvorbis-dev libshout3-dev libmpg123-dev libmp3lame-dev
+DEBIAN_FRONTEND=noninteractive apt-get -yq install build-essential cmake automake autoconf 'libtool-bin|libtool' pkg-config libssl-dev zlib1g-dev libdb-dev unixodbc-dev libncurses5-dev libexpat1-dev libgdbm-dev bison erlang-dev libtpl-dev libtiff5-dev uuid-dev libpcre2-dev libedit-dev libsqlite3-dev libcurl4-openssl-dev nasm libogg-dev libspeex-dev libspeexdsp-dev libldns-dev python3-dev libavformat-dev libswscale-dev libswresample-dev liblua5.2-dev libopus-dev libpq-dev libsndfile1-dev libflac-dev libogg-dev libvorbis-dev libshout3-dev libmpg123-dev libmp3lame-dev
 
 cd /usr/src/libs/libks && cmake . -DCMAKE_INSTALL_PREFIX=/usr -DWITH_LIBBACKTRACE=1 && make install
 cd /usr/src/libs/sofia-sip && ./bootstrap.sh && ./configure CFLAGS="-g -ggdb" --with-pic --with-glib=no --without-doxygen --disable-stun --prefix=/usr && make -j`nproc --all` && make install
